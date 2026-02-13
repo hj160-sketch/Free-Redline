@@ -1,0 +1,10 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="320" rx="28" fill="#0A0F1B"/>
+  <circle cx="156" cy="160" r="96" fill="#111B31"/>
+  <path d="M110 100H196V124H136V150H188V174H136V220H110V100Z" fill="#2E8DFF"/>
+  <path d="M196 100H220V134H196V100Z" fill="#FF4B57"/>
+  <path d="M252 94L280 122L252 150" stroke="#6E95D7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="330" y="156" fill="#F4F8FF" font-size="84" font-family="Segoe UI, Arial, sans-serif" font-weight="700">FreeRedline</text>
+  <line x1="332" y1="180" x2="760" y2="180" stroke="#254C95" stroke-width="4"/>
+  <text x="334" y="218" fill="#9AB3DE" font-size="30" font-family="Segoe UI, Arial, sans-serif">Fast • Clear • Court-ready</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="40" y1="20" x2="280" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2D8CFF"/>
+      <stop offset="1" stop-color="#1250D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="28" fill="#0A1326"/>
+  <path d="M64 44L160 26L256 44V130C256 198 214 248 160 278C106 248 64 198 64 130V44Z" fill="url(#g1)"/>
+  <path d="M108 96H208V122H152V146H196V172H152V224H124V96H108Z" fill="#F4FAFF"/>
+  <path d="M194 96H222V128H194V96Z" fill="#FF4D5A"/>
+  <text x="320" y="145" fill="#F4FAFF" font-size="74" font-family="Segoe UI, Arial, sans-serif" font-weight="700">FreeRedline</text>
+  <text x="324" y="196" fill="#7FA7DF" font-size="30" font-family="Segoe UI, Arial, sans-serif">Word / PDF / Excel Compare</text>
+</svg>

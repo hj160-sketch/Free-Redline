@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-build/
+venv/
+dist/
+build/
+*.egg-info/
+.DS_Store
+ocr_text/
+freeredline_outputs/
+installer/Output/
+*.log
+*.zip
+*.exe
+FreeRedline.spec

@@ -1,0 +1,12 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="320" rx="28" fill="#0C1326"/>
+  <circle cx="162" cy="160" r="108" fill="#13213E"/>
+  <circle cx="162" cy="160" r="88" fill="#0F1A31" stroke="#2F8CFF" stroke-width="6"/>
+  <path d="M162 96V208" stroke="#DDEBFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M124 124H200" stroke="#DDEBFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M132 124L116 152H148L132 124Z" fill="#2F8CFF"/>
+  <path d="M192 124L176 152H208L192 124Z" fill="#EA3943"/>
+  <rect x="150" y="206" width="24" height="20" rx="4" fill="#DDEBFF"/>
+  <text x="322" y="145" fill="#F5FAFF" font-size="74" font-family="Segoe UI, Arial, sans-serif" font-weight="700">FreeRedline</text>
+  <text x="324" y="196" fill="#90AEDF" font-size="30" font-family="Segoe UI, Arial, sans-serif">Precision Redline for Legal Teams</text>
+</svg>

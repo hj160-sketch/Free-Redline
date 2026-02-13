@@ -1,0 +1,17 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g6a" x1="62" y1="60" x2="252" y2="270" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3DA8FF"/>
+      <stop offset="1" stop-color="#145BFF"/>
+    </linearGradient>
+    <linearGradient id="g6b" x1="96" y1="92" x2="232" y2="236" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF5B66"/>
+      <stop offset="1" stop-color="#F23848"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="28" fill="#0A1323"/>
+  <path d="M70 76C70 62 82 50 96 50H190C204 50 216 62 216 76V92L172 136L224 212V242C224 256 212 268 198 268H94C80 268 68 256 68 242V222L122 160L70 92V76Z" fill="url(#g6a)"/>
+  <path d="M126 98L166 152L118 222H182L154 186L200 118V98H126Z" fill="url(#g6b)"/>
+  <text x="320" y="145" fill="#F3F8FF" font-size="74" font-family="Segoe UI, Arial, sans-serif" font-weight="700">FreeRedline</text>
+  <text x="324" y="196" fill="#8FAFDF" font-size="30" font-family="Segoe UI, Arial, sans-serif">Review. Redline. Resolve.</text>
+</svg>

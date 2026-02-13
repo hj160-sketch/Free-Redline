@@ -1,0 +1,40 @@
+[project]
+name = "freeredline"
+version = "0.1.0"
+description = "Compare DOCX/PDF/Excel files and generate a redline (insertions/deletions) report."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "python-docx>=1.1.0",
+  "pdfplumber>=0.11.0",
+  "openpyxl>=3.1.0",
+  "tkinterdnd2>=0.4.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+ocr = [
+  "pytesseract>=0.3.10",
+  "pymupdf>=1.23.0",
+  "pillow>=10.0.0",
+]
+pdf = ["docx2pdf>=0.1.8"]
+ui = ["flask>=3.0.0"]
+# pywebview pulls pythonnet on Windows; pythonnet currently fails on Python 3.14.
+# Keep desktop extra on <=3.13 for now.
+desktop = ["pywebview>=4.4; python_version < '3.14'"]
+word = ["pywin32>=311; platform_system == 'Windows'"]
+
+[project.scripts]
+freeredline = "freeredline.cli:main"
+freeredline-gui = "freeredline.gui_tk:main"
+freeredline-ui = "freeredline.webapp:main"
+freeredline-app = "freeredline.desktop_app:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["freeredline*"]
