@@ -251,7 +251,13 @@ def _create_app():
 
                 tmp_full_docx = report_dir / f"{out_base}._full_redline_tmp.docx"
                 docx_path = report_dir / f"{out_base}.docx"
-                compare_result = compare_docx_with_track_changes(old_path, new_path, tmp_full_docx)
+                compare_result = compare_docx_with_track_changes(
+                    old_path,
+                    new_path,
+                    tmp_full_docx,
+                    include_format_changes=opts["format_change_highlight"],
+                    speed_mode=opts["track_changes_mode"],
+                )
                 summary = RedlineSummary(
                     insert_blocks=compare_result.stats.insert_blocks,
                     delete_blocks=compare_result.stats.delete_blocks,
@@ -655,6 +661,10 @@ def _parse_options(form: Any) -> dict[str, Any]:
     if docx_rev not in {"final", "original"}:
         docx_rev = "final"
 
+    track_changes_mode = (form.get("track_changes_mode") or "fast").strip().lower()
+    if track_changes_mode not in {"fast", "full"}:
+        track_changes_mode = "fast"
+
     return {
         "format": fmt,
         "compare_engine": compare_engine,
@@ -670,6 +680,7 @@ def _parse_options(form: Any) -> dict[str, Any]:
         "ocr_dpi": _to_int(form.get("ocr_dpi"), default=300),
         "ocr_min_chars": _to_int(form.get("ocr_min_chars"), default=20),
         "docx_revision": docx_rev,
+        "track_changes_mode": track_changes_mode,
         "format_change_highlight": _to_bool(form.get("format_change_highlight"), default=False),
         "ins_color": (form.get("ins_color") or "#1a73e8").strip(),
         "del_color": (form.get("del_color") or "#d93025").strip(),
@@ -1047,6 +1058,13 @@ _INDEX_HTML = """<!doctype html>
               <option value="auto" data-i18n="engine_auto" selected>Auto (Highlight engine)</option>
               <option value="word_track_changes" data-i18n="engine_word">Word Track Changes (DOCX only, keeps formatting)</option>
               <option value="highlight" data-i18n="engine_highlight">Text Highlight (all file types)</option>
+            </select>
+          </label>
+          <label class="field">
+            <div class="k" data-i18n="track_changes_speed">Track Changes speed</div>
+            <select id="trackChangesMode">
+              <option value="fast" data-i18n="track_speed_fast" selected>Fast (recommended)</option>
+              <option value="full" data-i18n="track_speed_full">Full (more detail, slower)</option>
             </select>
           </label>
           <label class="field">
@@ -1584,6 +1602,9 @@ const I18N = {
     engine_auto: "Auto (Highlight engine)",
     engine_word: "Word Track Changes (DOCX only, keeps formatting)",
     engine_highlight: "Text Highlight (all file types)",
+    track_changes_speed: "Track Changes speed",
+    track_speed_fast: "Fast (recommended)",
+    track_speed_full: "Full (more detail, slower)",
     docx_revision: "DOCX revision",
     revision_final: "Final (default)",
     revision_original: "Original",
@@ -1689,6 +1710,9 @@ const I18N = {
     engine_auto: "自动（使用文本高亮引擎）",
     engine_word: "Word Track Changes（仅 DOCX，尽量保留格式）",
     engine_highlight: "文本高亮（所有文件类型）",
+    track_changes_speed: "Track Changes 速度",
+    track_speed_fast: "快速（推荐）",
+    track_speed_full: "完整（更详细，更慢）",
     docx_revision: "DOCX 修订视图",
     revision_final: "最终版（默认）",
     revision_original: "原始版",
@@ -1794,6 +1818,9 @@ const I18N = {
     engine_auto: "自動（ハイライトエンジン）",
     engine_word: "Word Track Changes（DOCXのみ、書式維持）",
     engine_highlight: "テキストハイライト（全形式）",
+    track_changes_speed: "Track Changes 速度",
+    track_speed_fast: "高速（推奨）",
+    track_speed_full: "完全（詳細重視・低速）",
     docx_revision: "DOCX表示モード",
     revision_final: "最終版（既定）",
     revision_original: "原稿版",
@@ -2114,6 +2141,7 @@ function buildCompareForm(selectedFormat, previewOnly = false) {
     form.append("compare_engine", $("compareEngine").value);
     form.append("docx_track_changes", $("docxTrackChanges").value);
   }
+  form.append("track_changes_mode", $("trackChangesMode").value);
   form.append("format_change_highlight", $("fmtChangeHighlight").checked ? "on" : "off");
   form.append("ins_color", $("insColor").value);
   form.append("del_color", $("delColor").value);

@@ -40,6 +40,8 @@ def compare_docx_with_track_changes(
     out_docx: Path,
     *,
     author: str = "FreeRedline",
+    include_format_changes: bool = True,
+    speed_mode: str = "fast",
 ) -> WordCompareResult:
     """
     Compare two DOCX files using Microsoft Word's CompareDocuments feature.
@@ -71,21 +73,32 @@ def compare_docx_with_track_changes(
 
         compare_destination_new = _word_const(constants, "wdCompareDestinationNew", 2)
         granularity_word = _word_const(constants, "wdGranularityWordLevel", 1)
+        mode = (speed_mode or "fast").strip().lower()
+        if mode not in {"fast", "full"}:
+            mode = "fast"
+        compare_formatting = bool(include_format_changes)
+        compare_whitespace = mode == "full"
+        compare_headers = mode == "full"
+        compare_footnotes = mode == "full"
+        compare_textboxes = mode == "full"
+        compare_fields = mode == "full"
+        compare_comments = mode == "full"
+        compare_moves = mode == "full"
         compared = word.CompareDocuments(
             old_doc,
             new_doc,
             compare_destination_new,
             granularity_word,
-            True,   # CompareFormatting
+            compare_formatting,  # CompareFormatting
             True,   # CompareCaseChanges
-            True,   # CompareWhitespace
+            compare_whitespace,  # CompareWhitespace
             True,   # CompareTables
-            True,   # CompareHeaders
-            True,   # CompareFootnotes
-            True,   # CompareTextboxes
-            True,   # CompareFields
-            True,   # CompareComments
-            True,   # CompareMoves
+            compare_headers,  # CompareHeaders
+            compare_footnotes,  # CompareFootnotes
+            compare_textboxes,  # CompareTextboxes
+            compare_fields,  # CompareFields
+            compare_comments,  # CompareComments
+            compare_moves,  # CompareMoves
             author,
             True,   # IgnoreAllComparisonWarnings
         )
